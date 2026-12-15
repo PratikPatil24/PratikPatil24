@@ -21,12 +21,11 @@
 <div align="center">
 
 ![KB retrieval](https://img.shields.io/badge/KB%20Retrieval-1M%2Fday-FF4D1C?style=for-the-badge&labelColor=0A0A0C)
-![Documents](https://img.shields.io/badge/Documents%20Indexed-95M-FF4D1C?style=for-the-badge&labelColor=0A0A0C)
+![Documents](https://img.shields.io/badge/Documents%20Indexed-tens%20of%20millions-FF4D1C?style=for-the-badge&labelColor=0A0A0C)
 ![Source types](https://img.shields.io/badge/KB%20Source%20Types-4-FF4D1C?style=for-the-badge&labelColor=0A0A0C)
-![Latency](https://img.shields.io/badge/p95%20Latency-10s%20%E2%86%92%200.5s-FF4D1C?style=for-the-badge&labelColor=0A0A0C)
+![Latency](https://img.shields.io/badge/p95%20Latency-sub--second%2C%20~10%C3%97%20faster-FF4D1C?style=for-the-badge&labelColor=0A0A0C)
 
-![Infra saved](https://img.shields.io/badge/Infra%20Saved-%24130k%2Fyr-FF4D1C?style=for-the-badge&labelColor=0A0A0C)
-![Assistant users](https://img.shields.io/badge/Assistant%20Users-1.5%20lakh%2B-FF4D1C?style=for-the-badge&labelColor=0A0A0C)
+![Assistant users](https://img.shields.io/badge/Assistant%20Users%20%28Turtlemint%29-1.5%20lakh%2B-FF4D1C?style=for-the-badge&labelColor=0A0A0C)
 ![Behaviour change](https://img.shields.io/badge/Agent%20Behaviour%20Change-days%20%E2%86%92%20minutes-FF4D1C?style=for-the-badge&labelColor=0A0A0C)
 
 </div>
@@ -37,7 +36,7 @@
 
 ## 🤖 Agent orchestration
 
-**I architected a configurable agentic AI platform in 2023, when the managed ones you can buy today did not exist yet.**
+**At Turtlemint, I architected a configurable agentic AI platform in 2023, when the managed ones you can buy today did not exist yet.**
 
 - 🎛️ **Behaviour as configuration.** Prompts, LLM models, tools and profiles supplied through **APIs and message queues** instead of compiled in — changing an agent went from a **release cycle to minutes**, and stayed reviewable while it did.
 - 🧩 **A 7-tool layer**, granted *per profile*: **RAG**, **API**, **Database**, **ClickHouse**, **Python** (sandboxed compute), **Events**, and **Transfer-to-human** — a production assistant is judged as much on when it declines as on when it answers.
@@ -54,20 +53,20 @@
 
 **What a knowledge base can be made of**
 
-| Source | Modes | Ceiling per KB |
-| :-- | :-- | :-- |
-| 💬 **FAQs** | Authored question/answer pairs | — |
-| 🌐 **Websites** | **Exact** (one URL) · **Path** (a subtree) · **Domain** (whole host) | **7,000 URLs** |
-| 📊 **Tables** | CSV · Google Sheets | **50,000 rows** |
-| 📄 **Files** | Markdown · PDF · Word/Docs | **~40 files** |
+| Source | Modes |
+| :-- | :-- |
+| 💬 **FAQs** | Authored question/answer pairs |
+| 🌐 **Websites** | **Exact** (one URL) · **Path** (a subtree) · **Domain** (whole host) |
+| 📊 **Tables** | CSV · Google Sheets |
+| 📄 **Files** | Markdown · PDF · Word/Docs |
 
 Every source is parsed, chunked and embedded into **one retrieval model**, so nothing downstream needs to know whether an answer came from a PDF or row 4,812 of a spreadsheet.
 
-- 🚀 **1M retrieval calls/day** across **95M documents** at **sub-second p95**.
-- ⏱️ **10s → 0.5s.** Led the migration of **54M+ documents** from MongoDB to OpenSearch — the change that moved retrieval from a ten-second p85 to a sub-second p95.
-- 💸 **~$130k/yr** off the infra bill from that same migration. Faster *and* cheaper.
-- 🕸️ **A crawl scheduler with a floor and a ceiling.** Peak budget of **2,000 URLs per mode**; every tenant gets a **50-slot floor** so small accounts are never starved, and a **40% ceiling** so no one takes the crawler hostage. **200k+ requests/day**, fairly shared.
-- 🦆 **200 MB CSVs, never loaded into memory.** Signed URLs → **GCS** → **DuckDB** → **Parquet** streaming, so peak memory is a function of the query rather than the file — no separate fleet sized for the worst spreadsheet anyone uploads.
+- 🚀 **~1M retrieval calls/day** across **tens of millions of documents** at **sub-second p95**.
+- ⏱️ **An order of magnitude faster.** Led the live migration of **tens of millions of documents** from a general-purpose document store to a dedicated search engine, tenant by tenant — the change that took retrieval to a sub-second p95.
+- 💸 **Faster *and* cheaper.** The same migration lowered the infra run rate — the speed was not bought with over-provisioning.
+- 🕸️ **A crawl scheduler with a floor and a ceiling.** Every tenant gets a **guaranteed floor** so small accounts are never starved, and a **ceiling** so no one takes the crawler hostage. **Hundreds of thousands of requests a day**, fairly shared.
+- 🦆 **Large spreadsheets, never loaded into memory.** Signed URLs → **object storage** → **DuckDB** → **Parquet** streaming, so peak memory is a function of the query rather than the file — no separate fleet sized for the worst spreadsheet anyone uploads.
 - 📈 **Retrieval-quality instrumentation**, built with product and customer-success teams — so "is retrieval actually better?" is answered with numbers rather than opinions.
 - ⚙️ **Standardised logging and tuned HPA.** Consistent structure and correlation so an incident is one query, not an archaeology expedition; autoscaler thresholds matched to the real load shape rather than a peak that rarely arrives.
 
@@ -120,8 +119,8 @@ Every source is parsed, chunked and embedded into **one retrieval model**, so no
 
 | | What it was | The number |
 | :-- | :-- | :-- |
-| 🤖 **[Agent orchestration as configuration](https://pratikpatil24.github.io/work/configurable-agent-platform)** | A profile-driven agent platform with a 7-tool layer, built before that was a category | **days → minutes** to change behaviour |
-| 🔍 **[A knowledge base service](https://pratikpatil24.github.io/work/ai-knowledge-base)** | FAQs, websites, tables and files → 95M documents, 10s p85 to sub-second p95 | **1M calls**/day |
+| 🤖 **[Agent orchestration as configuration](https://pratikpatil24.github.io/work/configurable-agent-platform)** | At Turtlemint: a profile-driven agent platform with a 7-tool layer, built before that was a category | **days → minutes** to change behaviour |
+| 🔍 **[A knowledge base service](https://pratikpatil24.github.io/work/ai-knowledge-base)** | FAQs, websites, tables and files → tens of millions of documents, an order of magnitude faster to sub-second p95 | **~1M calls**/day |
 | 🧮 **[Policy documents into structured data](https://pratikpatil24.github.io/work/policy-data-extraction)** | Multi-tenant extraction and reconciliation that fail loudly, not silently | **2,000+ policies**/day |
 | ⛓️ **[Four products on public chains](https://pratikpatil24.github.io/work/onchain-insurance)** | Led end to end at CakeSoft — marketplace, exchange, mass payments, games | **4 products** led |
 
@@ -130,7 +129,7 @@ Every source is parsed, chunked and embedded into **one retrieval model**, so no
 ## 🌱 Currently
 
 - 🔬 Retrieval-quality instrumentation, and agent tool design that bounds blast radius
-- 🕸️ Ingest throughput — a slot-scheduled crawler at **200k+ requests/day** across tenants
+- 🕸️ Ingest throughput — a slot-scheduled crawler at **hundreds of thousands of requests a day** across tenants
 - 🧪 LangGraph orchestration and the eval harness that makes it shippable
 - 💬 **Always up for a conversation** about retrieval, agent orchestration, or getting an LLM prototype to something you can actually run in production
 
