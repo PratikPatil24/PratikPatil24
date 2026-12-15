@@ -123,7 +123,11 @@ Every source is parsed, chunked and embedded into **one retrieval model**, so no
 | 🤖 **[Agent orchestration as configuration](https://pratikpatil24.github.io/work/configurable-agent-platform)** | A profile-driven agent platform with a 7-tool layer, built before that was a category | **days → minutes** to change behaviour |
 | 🔍 **[A knowledge base service](https://pratikpatil24.github.io/work/ai-knowledge-base)** | FAQs, websites, tables and files → 95M documents, 10s p85 to sub-second p95 | **1M calls**/day |
 | 🧮 **[Policy documents into structured data](https://pratikpatil24.github.io/work/policy-data-extraction)** | Multi-tenant extraction and reconciliation that fail loudly, not silently | **2,000+ policies**/day |
-| ⛓️ **[Four products on public chains](https://pratikpatil24.github.io/work/onchain-insurance)** | Led end to end at CakeSoft — marketplace, exchange, mass payments, games | **4 products** led |
+| ⛓️ **[Four products on public chains](https://pratikpatil24.github.io/work/onchain-products/)** | Led end to end at CakeSoft — marketplace, exchange, mass payments, games | **4 products** led |
+
+## 🛠️ Open source
+
+- **[Instrument](https://github.com/PratikPatil24/PratikPatil24.github.io)** — the portfolio this profile links to, published as an MIT template: Next.js 16, React 19, Tailwind v4, content in one JSON file validated by Zod at build time, case studies in Markdown, per-page OG images, fully static.
 
 ---
 
