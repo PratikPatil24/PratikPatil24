@@ -49,7 +49,7 @@
 
 ## 🔍 Retrieval at scale
 
-**I own the AI Knowledge Base at HighLevel — a service, not a search box. It takes whatever a customer already has and turns it into answers every conversational and voice bot on the platform reads from.**
+**I own the AI Knowledge Base at HighLevel, and the platform's MCP server. The Knowledge Base is a service, not a search box. It takes whatever a customer already has and turns it into answers every conversational and voice bot on the platform reads from.**
 
 **What a knowledge base can be made of**
 
@@ -85,6 +85,7 @@ Every source is parsed, chunked and embedded into **one retrieval model**, so no
 ![Vector search](https://img.shields.io/badge/Vector%20search-444?style=flat-square)
 ![LLM evals](https://img.shields.io/badge/LLM%20evals-444?style=flat-square)
 ![Agent tooling](https://img.shields.io/badge/Agent%20tooling-444?style=flat-square)
+![MCP](https://img.shields.io/badge/MCP-444?style=flat-square)
 
 **Languages & services**
 
@@ -103,6 +104,8 @@ Every source is parsed, chunked and embedded into **one retrieval model**, so no
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
 ![Kafka](https://img.shields.io/badge/Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white)
+![RabbitMQ](https://img.shields.io/badge/RabbitMQ-FF6600?style=flat-square&logo=rabbitmq&logoColor=white)
+![ClickHouse](https://img.shields.io/badge/ClickHouse-FFCC01?style=flat-square&logo=clickhouse&logoColor=black)
 ![DuckDB](https://img.shields.io/badge/DuckDB-FFF000?style=flat-square&logo=duckdb&logoColor=black)
 
 **Platform**
@@ -133,7 +136,7 @@ Every source is parsed, chunked and embedded into **one retrieval model**, so no
 ## 🌱 Currently
 
 - 🔬 Retrieval-quality instrumentation, and agent tool design that bounds blast radius
-- 🕸️ Ingest throughput — a slot-scheduled crawler at **hundreds of thousands of requests a day** across tenants
+- 🔌 HighLevel's **MCP server** — the tool layer that lets agents act on the platform, not just read from it
 - 🧪 LangGraph orchestration and the eval harness that makes it shippable
 - 💬 **Always up for a conversation** about retrieval, agent orchestration, or getting an LLM prototype to something you can actually run in production
 
